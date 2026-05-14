@@ -1,30 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IP Lookup</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/css/styles.css">
+    <%- include('partials/head') %>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="/js/scripts.js"></script>
 </head>
 <body>
     <div class="container-fluid">
         <div class="row">
-            <div class="col-md-3 col-lg-2 bg-dark text-white min-vh-100">
-                <div class="text-center py-4">
-                    <img src="/images/logo.png" alt="Cybersecurity Dashboard Logo" width="80">
-                    <h3 class="mt-2">Cybersecurity Dashboard</h3>
-                </div>
-                <div class="list-group">
-                    <a href="/" class="list-group-item list-group-item-action">Home</a>
-                    <a href="/ip-lookup" class="list-group-item list-group-item-action bg-dark text-white active">IP Lookup</a>
-                    <a href="/port-scan" class="list-group-item list-group-item-action">Port Scanning</a>
-                    <a href="/vulnerability-scan" class="list-group-item list-group-item-action">Vulnerability Scanning</a>
-                    <a href="/malware-analysis" class="list-group-item list-group-item-action">Malware Analysis</a>
-                </div>
-            </div>
+            <%- include('partials/sidebar', { activePage: activePage }) %>
             <div class="col-md-9">
             <div class="container mt-5">
                 </div>

@@ -1,0 +1,13 @@
+<div class="col-md-3 col-lg-2 bg-dark text-white min-vh-100">
+    <div class="text-center py-4">
+        <img src="/images/logo.png" alt="Cybersecurity Dashboard Logo" width="80">
+        <h3 class="mt-2">Cybersecurity Dashboard</h3>
+    </div>
+    <div class="list-group">
+        <a href="/" class="list-group-item list-group-item-action <%= activePage === 'home' ? 'bg-dark text-white active' : '' %>">Home</a>
+        <a href="/ip-lookup" class="list-group-item list-group-item-action <%= activePage === 'ip-lookup' ? 'bg-dark text-white active' : '' %>">IP Lookup</a>
+        <a href="/port-scan" class="list-group-item list-group-item-action <%= activePage === 'port-scan' ? 'bg-dark text-white active' : '' %>">Port Scanning</a>
+        <a href="/vulnerability-scan" class="list-group-item list-group-item-action <%= activePage === 'vulnerability-scan' ? 'bg-dark text-white active' : '' %>">Vulnerability Scanning</a>
+        <a href="/malware-analysis" class="list-group-item list-group-item-action <%= activePage === 'malware-analysis' ? 'bg-dark text-white active' : '' %>">Malware Analysis</a>
+    </div>
+</div>
