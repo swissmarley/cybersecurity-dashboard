@@ -27,7 +27,7 @@ let toolUsage = {
 if (fs.existsSync(statsFile)) {
     try {
         const data = fs.readFileSync(statsFile, 'utf8');
-        toolUsage = JSON.parse(data);
+        toolUsage = { ...toolUsage, ...JSON.parse(data) };
     } catch (err) {
         console.error('Error reading stats.json', err);
     }
