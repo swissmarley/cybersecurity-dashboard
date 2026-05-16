@@ -14,6 +14,9 @@ const VIEWDNS_API_KEY = process.env.VIEWDNS_API_KEY;
 const VULDB_API_KEY = process.env.VULDB_API_KEY;
 const FALCONSANDBOX_API_KEY = process.env.FALCONSANDBOX_API_KEY;
 
+
+const statsFile = path.join(__dirname, 'stats.json');
+
 let toolUsage = {
     'ipLookup': 0,
     'portScan': 0,
@@ -21,7 +24,23 @@ let toolUsage = {
     'malwareAnalysis': 0
 };
 
-const upload = multer({ dest: 'public/uploads/' });
+if (fs.existsSync(statsFile)) {
+    try {
+        const data = fs.readFileSync(statsFile, 'utf8');
+        toolUsage = { ...toolUsage, ...JSON.parse(data) };
+    } catch (err) {
+        console.error('Error reading stats.json', err);
+    }
+}
+
+function saveToolUsage() {
+    fs.writeFile(statsFile, JSON.stringify(toolUsage, null, 2), (err) => {
+        if (err) console.error('Error writing to stats.json', err);
+    });
+}
+
+
+const upload = multer({ dest: 'uploads/' });
 
 app.set('view engine', 'ejs');
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -30,16 +49,17 @@ app.use(express.static('public'));
 
 // Home Route
 app.get('/', (req, res) => {
-    res.render('index', { toolUsage });
+    res.render('index', { toolUsage, activePage: 'home' });
 });
 
 // IP Lookup Route
 app.get('/ip-lookup', (req, res) => {
-    res.render('ip-lookup');
+    res.render('ip-lookup', { activePage: 'ip-lookup' });
 });
 
 app.post('/ip-lookup', async (req, res) => {
     toolUsage.ipLookup ++;
+    saveToolUsage();
     const ip = req.body.ip;
     if (!ip) {
         return res.status(400).json({ error: 'Invalid IP address' });
@@ -54,11 +74,12 @@ app.post('/ip-lookup', async (req, res) => {
 
 // Port Scanning Route
 app.get('/port-scan', (req, res) => {
-    res.render('port-scan');
+    res.render('port-scan', { activePage: 'port-scan' });
 });
 
 app.post('/port-scan', async (req, res) => {
     toolUsage.portScan ++;
+    saveToolUsage();
     const host = req.body.host;
     const apiKey = VIEWDNS_API_KEY;
     try {
@@ -71,11 +92,12 @@ app.post('/port-scan', async (req, res) => {
 
 // Vulnerability Scanning Route
 app.get('/vulnerability-scan', (req, res) => {
-    res.render('vulnerability-scan');
+    res.render('vulnerability-scan', { activePage: 'vulnerability-scan' });
 });
 
 app.post('/vulnerability-scan', async (req, res) => {
     toolUsage.vulnerabilityScan ++;
+    saveToolUsage();
     const apiKey = VULDB_API_KEY;
     const search = req.body.search;
     try {
@@ -88,11 +110,12 @@ app.post('/vulnerability-scan', async (req, res) => {
 
 // Malware Analysis Route
 app.get('/malware-analysis', (req, res) => {
-    res.render('malware-analysis');
+    res.render('malware-analysis', { activePage: 'malware-analysis' });
 });
 
 app.post('/malware-analysis', upload.single('file'), async (req, res) => {
     toolUsage.malwareAnalysis ++;
+    saveToolUsage();
     const apiKey = FALCONSANDBOX_API_KEY;
     const filePath = req.file.path;
     const environmentId = req.body.environment_id; 
